@@ -113,7 +113,7 @@ class FullyBrowserDevice extends Homey.Device {
         for (const [fully, homey] of Object.entries(deviceProperties)) {
 
           // Get value, in case of screenBrightness calculate Fully value to Homey value
-          value = (fully === 'screenBrightness') ? util.calcBrightness(stats[fully]) : stats[fully];
+          value = (fully === 'screenBrightness') ? util.calcBrightness(stats[fully], this.getMaxBrightness()) : stats[fully];
 
           // Skip any non existing value
           if (value == null)
@@ -204,9 +204,14 @@ class FullyBrowserDevice extends Homey.Device {
     util.checkStatus(res);
   }
 
+  getMaxBrightness() {
+    const max = this.getSetting('maxBrightness');
+    return Number.isInteger(max) && max >= 1 && max <= 4096 ? max : 255;
+  }
+
   async changeBrightness(value, opts) {
     /**
-     * Turn Fully Browser on or off
+     * Set Fully Browser brightness using the device's configured range
      *
      * @param {Double} value - percentage to dim 0-1
      * @param {Object} opts - additional options
@@ -214,7 +219,7 @@ class FullyBrowserDevice extends Homey.Device {
 
     const url = this.getAPIUrl('setStringSetting');
     url.searchParams.set('key', 'screenBrightness');
-    url.searchParams.set('value', Math.floor(value * 255));
+    url.searchParams.set('value', Math.floor(value * this.getMaxBrightness()));
 
     const res = await fetch(url);
     util.checkStatus(res);
