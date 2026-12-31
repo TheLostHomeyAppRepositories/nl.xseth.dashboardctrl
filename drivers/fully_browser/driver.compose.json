@@ -96,6 +96,22 @@
             "en": "Polling",
             "nl": "Polling"
           }
+        },
+        {
+          "id": "maxBrightness",
+          "type": "number",
+          "value": 255,
+          "min": 1,
+          "max": 4096,
+          "step": 1,
+          "label": {
+            "en": "Maximum screen brightness",
+            "nl": "Maximale schermhelderheid"
+          },
+          "hint": {
+            "en": "Enter the maximum brightness value supported by Fully Browser on this device. Most devices use 255.",
+            "nl": "Vul de maximale helderheidswaarde in die Fully Browser op dit apparaat ondersteunt. Meestal is dit 255."
+          }
         }
       ]
     }
